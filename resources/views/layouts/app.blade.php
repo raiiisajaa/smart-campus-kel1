@@ -58,7 +58,10 @@
 </div>
 
 <div id="toast-region" aria-live="polite" aria-atomic="true"></div>
+<script src="{{ asset('js/vendor/gsap.min.js') }}" defer></script>
+<script src="{{ asset('js/vendor/ScrollTrigger.min.js') }}" defer></script>
 <script src="{{ asset('js/app.js') }}" defer></script>
+<script src="{{ asset('js/gsap-animations.js') }}" defer></script>
 @stack('scripts')
 </body>
 </html>

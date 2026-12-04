@@ -55,8 +55,6 @@ Route::middleware('auth')->group(function () {
         // Academic service
         Route::get('/surat', [LetterController::class, 'index'])->name('surat.index');
         Route::post('/surat', [LetterController::class, 'store'])->name('surat.store');
-        Route::get('/surat/{letter}', [LetterController::class, 'show'])->name('surat.show');
-        Route::get('/surat/{letter}/download', [LetterController::class, 'download'])->name('surat.download');
 
         // Facility booking
         Route::get('/pemesanan', [BookingController::class, 'index'])->name('pemesanan');
@@ -69,6 +67,10 @@ Route::middleware('auth')->group(function () {
         // Complaints (reporting is for service users)
         Route::post('/pengaduan', [ComplaintController::class, 'store'])->name('pengaduan.store');
     });
+
+    // Surat detail + PDF (owner + letter processors, policy-checked; PRD FR-A4, 11.2)
+    Route::get('/surat/{letter}', [LetterController::class, 'show'])->name('surat.show');
+    Route::get('/surat/{letter}/download', [LetterController::class, 'download'])->name('surat.download');
 
     // Complaints viewing (own + facility managers, policy-checked)
     Route::get('/pengaduan', [ComplaintController::class, 'index'])->name('pengaduan.index');

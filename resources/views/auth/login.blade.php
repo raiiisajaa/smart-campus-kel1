@@ -38,6 +38,9 @@
         <p>Belum punya akun? <a href="{{ route('register') }}">Daftar</a></p>
     </div>
 </main>
+<script src="{{ asset('js/vendor/gsap.min.js') }}" defer></script>
+<script src="{{ asset('js/vendor/ScrollTrigger.min.js') }}" defer></script>
+<script src="{{ asset('js/gsap-animations.js') }}" defer></script>
 <script>
 document.getElementById('show-password')?.addEventListener('change', function(){
     document.getElementById('password').type = this.checked ? 'text' : 'password';

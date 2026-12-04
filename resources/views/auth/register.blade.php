@@ -70,6 +70,9 @@
         <p>Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
     </div>
 </main>
+<script src="{{ asset('js/vendor/gsap.min.js') }}" defer></script>
+<script src="{{ asset('js/vendor/ScrollTrigger.min.js') }}" defer></script>
+<script src="{{ asset('js/gsap-animations.js') }}" defer></script>
 <script>
 (function(){
     var programs = @json($studyPrograms->map(fn($p)=>['id'=>$p->id,'faculty_id'=>$p->faculty_id,'name'=>$p->name]));
